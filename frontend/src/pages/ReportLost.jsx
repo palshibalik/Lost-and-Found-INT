@@ -504,13 +504,13 @@ function ReportLost() {
   // =========================================================
 
   const inputBase =
-    "mt-2 w-full rounded-xl border bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100";
+    "mt-2 w-full rounded-xl border bg-[#FBF8F1] px-4 py-3 text-sm text-[#14231B] font-display outline-none transition placeholder:text-[#8A9384] focus:border-blue-500 focus:ring-4 focus:ring-[#B93515]/20";
 
   const getInputClass = (field) => {
     return `${inputBase} ${
       fieldErrors[field]
         ? "border-red-400 focus:border-red-500 focus:ring-red-100"
-        : "border-slate-200"
+        : "border-[#14231B]"
     }`;
   };
 
@@ -519,16 +519,16 @@ function ReportLost() {
   // =========================================================
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F4EFE6]">
       {/* =====================================================
           HEADER
       ====================================================== */}
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-[#14231B] bg-[#FBF8F1]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
           <button
             type="button"
             onClick={() => navigate("/dashboard")}
-            className="group flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-blue-600"
+            className="group flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-[#55604F] transition hover:bg-[#F4EFE6] hover:text-[#B93515]"
           >
             <ArrowLeft
               size={18}
@@ -541,26 +541,26 @@ function ReportLost() {
           </button>
 
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#B93515] text-white shadow-sm">
               <PackageSearch size={21} />
             </div>
 
             <div>
-              <p className="text-lg font-bold tracking-tight text-slate-900">
+              <p className="text-lg font-bold tracking-tight text-[#14231B] font-display">
                 CampusFind
               </p>
-              <p className="hidden text-[11px] font-medium text-slate-500 sm:block">
+              <p className="hidden text-[11px] font-medium text-[#55604F] sm:block">
                 Lost & Found Recovery
               </p>
             </div>
           </div>
 
-          <div className="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-2 sm:flex">
+          <div className="hidden items-center gap-2 rounded-full border border-[#14231B] bg-[#F4EFE6] px-3 py-2 sm:flex">
             <ShieldCheck
               size={16}
               className="text-emerald-600"
             />
-            <span className="text-xs font-semibold text-slate-600">
+            <span className="text-xs font-semibold text-[#55604F]">
               Secure Reporting
             </span>
           </div>
@@ -576,16 +576,16 @@ function ReportLost() {
         ==================================================== */}
         <div className="mb-8 grid gap-6 lg:grid-cols-[1fr_300px]">
           <div>
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#14231B] bg-[#FBE9E3] px-3 py-1.5 text-xs font-bold text-[#B93515]">
               <Sparkles size={14} />
               Smart Lost Item Recovery
             </div>
 
-            <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+            <h1 className="text-3xl font-black tracking-tight text-[#14231B] font-display sm:text-4xl">
               Report a Lost Item
             </h1>
 
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-[#55604F] sm:text-base">
               Provide accurate details about your lost item.
               CampusFind will use this information to identify
               potential matches with found-item reports.
@@ -593,19 +593,19 @@ function ReportLost() {
           </div>
 
           {/* Progress */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="rounded-xl border-2 border-[#14231B] bg-[#FBF8F1] shadow-[6px_6px_0_#14231B] p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#55604F]">
                   Report Progress
                 </p>
 
-                <p className="mt-1 text-2xl font-black text-slate-900">
+                <p className="mt-1 text-2xl font-black text-[#14231B] font-display">
                   {progress}%
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FBE9E3] text-[#B93515]">
                 {progress === 100 ? (
                   <CheckCircle2 size={22} />
                 ) : (
@@ -614,14 +614,14 @@ function ReportLost() {
               </div>
             </div>
 
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100">
+            <div className="mt-4 h-2 overflow-hidden rounded-full bg-[#F4EFE6]">
               <div
-                className="h-full rounded-full bg-blue-600 transition-all duration-500"
+                className="h-full rounded-full bg-[#B93515] transition-all duration-500"
                 style={{ width: `${progress}%` }}
               />
             </div>
 
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-[#55604F]">
               Complete the details to improve your chances of
               recovery.
             </p>
@@ -681,21 +681,21 @@ function ReportLost() {
           ================================================== */}
           <form
             onSubmit={handleSubmit}
-            className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
+            className="overflow-hidden rounded-3xl border border-[#14231B] bg-[#FBF8F1] shadow-sm"
           >
             {/* Form Header */}
-            <div className="border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white px-5 py-5 sm:px-8">
+            <div className="border-b border-[#14231B] bg-gradient-to-r from-slate-50 to-white px-5 py-5 sm:px-8">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-[#B93515]">
                   <PackageSearch size={22} />
                 </div>
 
                 <div>
-                  <h2 className="font-bold text-slate-900">
+                  <h2 className="font-bold text-[#14231B] font-display">
                     Item Report Details
                   </h2>
 
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#55604F]">
                     Fields marked with * are required.
                   </p>
                 </div>
@@ -706,18 +706,18 @@ function ReportLost() {
               {/* =================================================
                   SECTION 1 — ITEM INFORMATION
               ================================================== */}
-              <section className="border-b border-slate-100 pb-8">
+              <section className="border-b border-[#14231B]/15 pb-8">
                 <div className="mb-5 flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FBE9E3] text-[#B93515]">
                     <Tag size={18} />
                   </div>
 
                   <div>
-                    <h3 className="font-bold text-slate-900">
+                    <h3 className="font-bold text-[#14231B] font-display">
                       Item Information
                     </h3>
 
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#55604F]">
                       Tell us what you lost.
                     </p>
                   </div>
@@ -726,7 +726,7 @@ function ReportLost() {
                 <div className="grid gap-5 md:grid-cols-2">
                   {/* Item Name */}
                   <div>
-                    <label className="text-sm font-bold text-slate-700">
+                    <label className="text-sm font-bold text-[#14231B]">
                       Item Name *
                     </label>
 
@@ -749,7 +749,7 @@ function ReportLost() {
 
                   {/* Category */}
                   <div>
-                    <label className="text-sm font-bold text-slate-700">
+                    <label className="text-sm font-bold text-[#14231B]">
                       Category *
                     </label>
 
@@ -782,7 +782,7 @@ function ReportLost() {
 
                   {/* Brand */}
                   <div>
-                    <label className="text-sm font-bold text-slate-700">
+                    <label className="text-sm font-bold text-[#14231B]">
                       Brand
                     </label>
 
@@ -796,14 +796,14 @@ function ReportLost() {
                       maxLength={60}
                     />
 
-                    <p className="mt-1.5 text-xs text-slate-400">
+                    <p className="mt-1.5 text-xs text-[#8A9384]">
                       Optional but useful for matching.
                     </p>
                   </div>
 
                   {/* Color */}
                   <div>
-                    <label className="flex items-center gap-1.5 text-sm font-bold text-slate-700">
+                    <label className="flex items-center gap-1.5 text-sm font-bold text-[#14231B]">
                       <Palette size={15} />
                       Primary Color
                     </label>
@@ -834,18 +834,18 @@ function ReportLost() {
               {/* =================================================
                   SECTION 2 — WHEN & WHERE
               ================================================== */}
-              <section className="border-b border-slate-100 py-8">
+              <section className="border-b border-[#14231B]/15 py-8">
                 <div className="mb-5 flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FBE9E3] text-[#B93515]">
                     <MapPin size={18} />
                   </div>
 
                   <div>
-                    <h3 className="font-bold text-slate-900">
+                    <h3 className="font-bold text-[#14231B] font-display">
                       When & Where?
                     </h3>
 
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#55604F]">
                       Help us narrow down the possible location.
                     </p>
                   </div>
@@ -854,7 +854,7 @@ function ReportLost() {
                 <div className="grid gap-5 md:grid-cols-2">
                   {/* Date */}
                   <div>
-                    <label className="flex items-center gap-1.5 text-sm font-bold text-slate-700">
+                    <label className="flex items-center gap-1.5 text-sm font-bold text-[#14231B]">
                       <CalendarDays size={15} />
                       Lost Date *
                     </label>
@@ -877,7 +877,7 @@ function ReportLost() {
 
                   {/* Time */}
                   <div>
-                    <label className="flex items-center gap-1.5 text-sm font-bold text-slate-700">
+                    <label className="flex items-center gap-1.5 text-sm font-bold text-[#14231B]">
                       <Clock3 size={15} />
                       Approximate Time *
                     </label>
@@ -899,7 +899,7 @@ function ReportLost() {
 
                   {/* Location */}
                   <div className="md:col-span-2">
-                    <label className="flex items-center gap-1.5 text-sm font-bold text-slate-700">
+                    <label className="flex items-center gap-1.5 text-sm font-bold text-[#14231B]">
                       <MapPin size={15} />
                       Last Seen Location *
                     </label>
@@ -920,7 +920,7 @@ function ReportLost() {
                       </p>
                     )}
 
-                    <p className="mt-1.5 text-xs text-slate-400">
+                    <p className="mt-1.5 text-xs text-[#8A9384]">
                       Be as specific as possible. Building,
                       block, floor or nearby landmark can help.
                     </p>
@@ -931,18 +931,18 @@ function ReportLost() {
               {/* =================================================
                   SECTION 3 — DESCRIPTION
               ================================================== */}
-              <section className="border-b border-slate-100 py-8">
+              <section className="border-b border-[#14231B]/15 py-8">
                 <div className="mb-5 flex items-center gap-3">
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
                     <FileText size={18} />
                   </div>
 
                   <div>
-                    <h3 className="font-bold text-slate-900">
+                    <h3 className="font-bold text-[#14231B] font-display">
                       Item Description
                     </h3>
 
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#55604F]">
                       The more details you provide, the better the
                       matching can be.
                     </p>
@@ -967,12 +967,12 @@ function ReportLost() {
                       {fieldErrors.description}
                     </p>
                   ) : (
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-[#8A9384]">
                       Avoid sharing sensitive information.
                     </p>
                   )}
 
-                  <span className="text-xs text-slate-400">
+                  <span className="text-xs text-[#8A9384]">
                     {formData.description.length}/500
                   </span>
                 </div>
@@ -981,18 +981,18 @@ function ReportLost() {
               {/* =================================================
                   SECTION 4 — IDENTIFYING DETAILS
               ================================================== */}
-              <section className="border-b border-slate-100 py-8">
+              <section className="border-b border-[#14231B]/15 py-8">
                 <div className="mb-5 flex items-center gap-3">
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
                     <ShieldCheck size={18} />
                   </div>
 
                   <div>
-                    <h3 className="font-bold text-slate-900">
+                    <h3 className="font-bold text-[#14231B] font-display">
                       Ownership Verification
                     </h3>
 
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#55604F]">
                       Private details that can help verify ownership.
                     </p>
                   </div>
@@ -1016,14 +1016,14 @@ function ReportLost() {
                       {fieldErrors.identifyingDetails}
                     </p>
                   ) : (
-                    <p className="max-w-lg text-xs leading-5 text-slate-400">
+                    <p className="max-w-lg text-xs leading-5 text-[#8A9384]">
                       These details may be used later during ownership
                       verification. Do not enter passwords or private
                       credentials.
                     </p>
                   )}
 
-                  <span className="text-xs text-slate-400">
+                  <span className="text-xs text-[#8A9384]">
                     {formData.identifyingDetails.length}/400
                   </span>
                 </div>
@@ -1032,18 +1032,18 @@ function ReportLost() {
               {/* =================================================
                   SECTION 5 — PHOTO
               ================================================== */}
-              <section className="border-b border-slate-100 py-8">
+              <section className="border-b border-[#14231B]/15 py-8">
                 <div className="mb-5 flex items-center gap-3">
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
                     <Camera size={18} />
                   </div>
 
                   <div>
-                    <h3 className="font-bold text-slate-900">
+                    <h3 className="font-bold text-[#14231B] font-display">
                       Item Photo
                     </h3>
 
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#55604F]">
                       A clear photo can improve matching accuracy.
                     </p>
                   </div>
@@ -1055,21 +1055,21 @@ function ReportLost() {
                     onClick={() =>
                       fileInputRef.current?.click()
                     }
-                    className="group flex w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-center transition hover:border-blue-400 hover:bg-blue-50"
+                    className="group flex w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#14231B] bg-[#F4EFE6] px-6 py-10 text-center transition hover:border-blue-400 hover:bg-[#FBE9E3]"
                   >
-                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-slate-400 shadow-sm transition group-hover:text-blue-600">
+                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FBF8F1] text-[#8A9384] shadow-sm transition group-hover:text-[#B93515]">
                       <Upload size={25} />
                     </div>
 
-                    <p className="font-bold text-slate-700">
+                    <p className="font-bold text-[#14231B]">
                       Upload item photo
                     </p>
 
-                    <p className="mt-1 text-sm text-slate-500">
+                    <p className="mt-1 text-sm text-[#55604F]">
                       Click to browse from your device
                     </p>
 
-                    <p className="mt-3 text-xs text-slate-400">
+                    <p className="mt-3 text-xs text-[#8A9384]">
                       PNG, JPG or JPEG • Maximum 5MB
                     </p>
 
@@ -1082,8 +1082,8 @@ function ReportLost() {
                     />
                   </button>
                 ) : (
-                  <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
-                    <div className="relative aspect-video overflow-hidden bg-slate-100">
+                  <div className="overflow-hidden rounded-2xl border border-[#14231B] bg-[#F4EFE6]">
+                    <div className="relative aspect-video overflow-hidden bg-[#F4EFE6]">
                       <img
                         src={photoPreview}
                         alt="Lost item preview"
@@ -1093,7 +1093,7 @@ function ReportLost() {
                       <button
                         type="button"
                         onClick={removePhoto}
-                        className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-red-600 shadow-lg transition hover:bg-red-50"
+                        className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#FBF8F1]/95 text-red-600 shadow-lg transition hover:bg-red-50"
                         title="Remove photo"
                       >
                         <Trash2 size={17} />
@@ -1102,16 +1102,16 @@ function ReportLost() {
 
                     <div className="flex items-center justify-between gap-3 p-4">
                       <div className="flex min-w-0 items-center gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-600">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-[#B93515]">
                           <ImageIcon size={18} />
                         </div>
 
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-bold text-slate-800">
+                          <p className="truncate text-sm font-bold text-[#14231B]">
                             {photo.name}
                           </p>
 
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-[#55604F]">
                             {(photo.size / 1024 / 1024).toFixed(2)} MB
                           </p>
                         </div>
@@ -1122,7 +1122,7 @@ function ReportLost() {
                         onClick={() =>
                           fileInputRef.current?.click()
                         }
-                        className="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 transition hover:border-blue-300 hover:text-blue-600"
+                        className="shrink-0 rounded-lg border border-[#14231B] bg-[#FBF8F1] px-3 py-2 text-xs font-bold text-[#55604F] transition hover:border-blue-300 hover:text-[#B93515]"
                       >
                         Change
                       </button>
@@ -1149,11 +1149,11 @@ function ReportLost() {
                   </div>
 
                   <div>
-                    <h3 className="font-bold text-slate-900">
+                    <h3 className="font-bold text-[#14231B] font-display">
                       Reported By
                     </h3>
 
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#55604F]">
                       Your registered account will be linked to this
                       report.
                     </p>
@@ -1161,22 +1161,22 @@ function ReportLost() {
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="rounded-xl border border-[#14231B] bg-[#F4EFE6] p-4">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#8A9384]">
                       Student
                     </p>
 
-                    <p className="mt-1 truncate text-sm font-bold text-slate-800">
+                    <p className="mt-1 truncate text-sm font-bold text-[#14231B]">
                       {userName}
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="rounded-xl border border-[#14231B] bg-[#F4EFE6] p-4">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#8A9384]">
                       Email
                     </p>
 
-                    <p className="mt-1 truncate text-sm font-bold text-slate-800">
+                    <p className="mt-1 truncate text-sm font-bold text-[#14231B]">
                       {userEmail || "Account email"}
                     </p>
                   </div>
@@ -1186,11 +1186,11 @@ function ReportLost() {
               {/* =================================================
                   SUBMIT
               ================================================== */}
-              <div className="rounded-2xl border border-blue-100 bg-blue-50 p-5">
+              <div className="rounded-2xl border border-blue-100 bg-[#FBE9E3] p-5">
                 <div className="flex items-start gap-3">
                   <ShieldCheck
                     size={23}
-                    className="mt-0.5 shrink-0 text-blue-600"
+                    className="mt-0.5 shrink-0 text-[#B93515]"
                   />
 
                   <div>
@@ -1210,7 +1210,7 @@ function ReportLost() {
               <button
                 type="submit"
                 disabled={isSubmitting || success}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-4 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-70"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#B93515] px-6 py-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#9E2D11] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {isSubmitting ? (
                   <>
@@ -1230,7 +1230,7 @@ function ReportLost() {
                 )}
               </button>
 
-              <p className="mt-3 text-center text-xs text-slate-400">
+              <p className="mt-3 text-center text-xs text-[#8A9384]">
                 By submitting, you confirm that the information
                 provided is accurate to the best of your knowledge.
               </p>
@@ -1242,18 +1242,18 @@ function ReportLost() {
           ================================================== */}
           <aside className="space-y-5">
             {/* Tips */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="rounded-3xl border border-[#14231B] bg-[#FBF8F1] p-5 shadow-sm">
               <div className="mb-4 flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
                   <Info size={19} />
                 </div>
 
                 <div>
-                  <h3 className="font-bold text-slate-900">
+                  <h3 className="font-bold text-[#14231B] font-display">
                     Reporting Tips
                   </h3>
 
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#55604F]">
                     Improve your recovery chances
                   </p>
                 </div>
@@ -1275,7 +1275,7 @@ function ReportLost() {
                       <Check size={12} strokeWidth={3} />
                     </div>
 
-                    <p className="text-xs leading-5 text-slate-600">
+                    <p className="text-xs leading-5 text-[#55604F]">
                       {tip}
                     </p>
                   </div>
@@ -1284,9 +1284,9 @@ function ReportLost() {
             </div>
 
             {/* Matching */}
-            <div className="rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 to-indigo-50 p-5">
+            <div className="rounded-3xl border border-[#14231B] bg-gradient-to-br from-blue-50 to-indigo-50 p-5">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FBF8F1] text-[#B93515] shadow-sm">
                   <Sparkles size={19} />
                 </div>
 
@@ -1332,21 +1332,21 @@ function ReportLost() {
                       onClick={() =>
                         navigate("/lost-items")
                       }
-                      className="flex w-full items-center justify-between rounded-xl border border-amber-200 bg-white p-3 text-left transition hover:border-amber-300"
+                      className="flex w-full items-center justify-between rounded-xl border border-amber-200 bg-[#FBF8F1] p-3 text-left transition hover:border-amber-300"
                     >
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-bold text-slate-800">
+                        <p className="truncate text-sm font-bold text-[#14231B]">
                           {report.itemName}
                         </p>
 
-                        <p className="mt-0.5 truncate text-xs text-slate-500">
+                        <p className="mt-0.5 truncate text-xs text-[#55604F]">
                           {report.location}
                         </p>
                       </div>
 
                       <ChevronRight
                         size={16}
-                        className="shrink-0 text-slate-400"
+                        className="shrink-0 text-[#8A9384]"
                       />
                     </button>
                   ))}
@@ -1355,8 +1355,8 @@ function ReportLost() {
             )}
 
             {/* Recovery Process */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h3 className="font-bold text-slate-900">
+            <div className="rounded-3xl border border-[#14231B] bg-[#FBF8F1] p-5 shadow-sm">
+              <h3 className="font-bold text-[#14231B] font-display">
                 What happens next?
               </h3>
 
@@ -1387,16 +1387,16 @@ function ReportLost() {
                     key={step.number}
                     className="flex gap-3"
                   >
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[10px] font-black text-slate-500">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F4EFE6] text-[10px] font-black text-[#55604F]">
                       {step.number}
                     </div>
 
                     <div>
-                      <p className="text-sm font-bold text-slate-800">
+                      <p className="text-sm font-bold text-[#14231B]">
                         {step.title}
                       </p>
 
-                      <p className="mt-0.5 text-xs leading-5 text-slate-500">
+                      <p className="mt-0.5 text-xs leading-5 text-[#55604F]">
                         {step.text}
                       </p>
                     </div>

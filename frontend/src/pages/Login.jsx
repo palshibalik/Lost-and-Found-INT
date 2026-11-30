@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Check, Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, Check, Eye, EyeOff, RefreshCw } from "lucide-react";
 import { apiRequest } from "../utils/api";
 import { seedDemoItemsForUser } from "../utils/demoData";
 
@@ -20,6 +20,7 @@ function Login() {
 
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -52,6 +53,7 @@ function Login() {
     }
 
     // Try backend API login
+    setLoading(true);
     try {
       const result = await apiRequest("/auth/login", {
         method: "POST",
@@ -107,6 +109,8 @@ function Login() {
         );
         return;
       }
+    } finally {
+      setLoading(false);
     }
 
     // Default Admin login in stateless/local mode
@@ -283,6 +287,17 @@ function Login() {
                 </div>
               )}
 
+              {/* Loading status */}
+              {loading && (
+                <div
+                  role="status"
+                  className="mb-5 flex items-center gap-2 border-l-[3px] border-[#1E5631] bg-[#E8F3EC] px-4 py-3 text-sm font-medium leading-6 text-[#1E5631]"
+                >
+                  <RefreshCw size={15} className="shrink-0 animate-spin" />
+                  <span>Checking credentials...</span>
+                </div>
+              )}
+
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                 {/* Email */}
                 <div>
@@ -355,9 +370,17 @@ function Login() {
                 {/* Submit */}
                 <button
                   type="submit"
-                  className="w-full rounded-[3px] bg-[#B93515] py-3.5 text-[16px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#9E2D11] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#B93515]/30"
+                  disabled={loading}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-[3px] bg-[#B93515] py-3.5 text-[16px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#9E2D11] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#B93515]/30 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                 >
-                  Sign in
+                  {loading ? (
+                    <>
+                      <RefreshCw size={17} className="animate-spin" />
+                      Signing in...
+                    </>
+                  ) : (
+                    "Sign in"
+                  )}
                 </button>
               </form>
             </div>

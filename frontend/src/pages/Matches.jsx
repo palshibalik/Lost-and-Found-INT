@@ -243,48 +243,48 @@ const getConfidence = (score) => {
 
 const confidenceStyles = {
     high: {
-        badge: "bg-indigo-50 text-indigo-700 border-indigo-200",
-        icon: "text-indigo-600",
-        progress: "bg-indigo-600",
-        score: "text-indigo-700",
-        soft: "bg-indigo-50",
+        badge: "bg-[#FBE9E3] text-[#B93515] border-[#14231B]",
+        icon: "text-[#B93515]",
+        progress: "bg-[#B93515]",
+        score: "text-[#B93515]",
+        soft: "bg-[#FBE9E3]",
     },
     medium: {
-        badge: "bg-blue-50 text-blue-700 border-blue-200",
-        icon: "text-blue-600",
-        progress: "bg-blue-600",
-        score: "text-blue-700",
-        soft: "bg-blue-50",
+        badge: "bg-[#FBE9E3] text-[#B93515] border-[#14231B]",
+        icon: "text-[#B93515]",
+        progress: "bg-[#B93515]",
+        score: "text-[#B93515]",
+        soft: "bg-[#FBE9E3]",
     },
     low: {
-        badge: "bg-slate-100 text-slate-600 border-slate-200",
-        icon: "text-slate-500",
-        progress: "bg-slate-500",
-        score: "text-slate-700",
-        soft: "bg-slate-50",
+        badge: "bg-[#F4EFE6] text-[#55604F] border-[#14231B]",
+        icon: "text-[#55604F]",
+        progress: "bg-[#F4EFE6]0",
+        score: "text-[#14231B]",
+        soft: "bg-[#F4EFE6]",
     },
 };
 
 function StatCard({ icon: Icon, label, value, description }) {
     return (
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <div className="rounded-xl border-2 border-[#14231B] bg-[#FBF8F1] shadow-[6px_6px_0_#14231B] p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
             <div className="flex items-start justify-between gap-4">
                 <div>
-                    <p className="text-sm font-medium text-slate-500">
+                    <p className="text-sm font-medium text-[#55604F]">
                         {label}
                     </p>
 
-                    <p className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+                    <p className="mt-2 text-3xl font-bold tracking-tight text-[#14231B] font-display">
                         {value}
                     </p>
 
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-[#55604F]">
                         {description}
                     </p>
                 </div>
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50">
-                    <Icon className="h-5 w-5 text-indigo-600" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FBE9E3]">
+                    <Icon className="h-5 w-5 text-[#B93515]" />
                 </div>
             </div>
         </div>
@@ -294,16 +294,16 @@ function StatCard({ icon: Icon, label, value, description }) {
 function DetailRow({ icon: Icon, label, value }) {
     return (
         <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100">
-                <Icon className="h-4 w-4 text-slate-500" />
+            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F4EFE6]">
+                <Icon className="h-4 w-4 text-[#55604F]" />
             </div>
 
             <div className="min-w-0">
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                <p className="text-xs font-medium uppercase tracking-wide text-[#8A9384]">
                     {label}
                 </p>
 
-                <p className="mt-0.5 truncate text-sm font-medium text-slate-700">
+                <p className="mt-0.5 truncate text-sm font-medium text-[#14231B]">
                     {value || "Not specified"}
                 </p>
             </div>
@@ -315,8 +315,8 @@ function ItemPreview({ item, type }) {
     const image = getItemImage(item);
 
     return (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
-            <div className="relative flex h-52 items-center justify-center overflow-hidden bg-slate-100">
+        <div className="overflow-hidden rounded-2xl border border-[#14231B] bg-[#F4EFE6]">
+            <div className="relative flex h-52 items-center justify-center overflow-hidden bg-[#F4EFE6]">
                 {image ? (
                     <img
                         src={image}
@@ -324,7 +324,7 @@ function ItemPreview({ item, type }) {
                         className="h-full w-full object-contain"
                     />
                 ) : (
-                    <div className="flex flex-col items-center justify-center text-slate-400">
+                    <div className="flex flex-col items-center justify-center text-[#8A9384]">
                         <ImageIcon className="h-10 w-10" />
                         <p className="mt-2 text-sm">
                             No photo available
@@ -336,8 +336,8 @@ function ItemPreview({ item, type }) {
                     <span
                         className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold shadow-sm ${
                             type === "lost"
-                                ? "bg-white text-rose-600"
-                                : "bg-white text-blue-600"
+                                ? "bg-[#FBF8F1] text-rose-600"
+                                : "bg-[#FBF8F1] text-[#B93515]"
                         }`}
                     >
                         {type === "lost" ? (
@@ -354,11 +354,11 @@ function ItemPreview({ item, type }) {
             </div>
 
             <div className="p-4">
-                <h3 className="truncate text-base font-bold text-slate-900">
+                <h3 className="truncate text-base font-bold text-[#14231B] font-display">
                     {item?.itemName || "Unnamed Item"}
                 </h3>
 
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-[#55604F]">
                     {item?.category || "Category not specified"}
                 </p>
             </div>
@@ -766,23 +766,23 @@ export default function Matches() {
     };
 
     return (
-        <div className="min-h-screen bg-slate-50">
+        <div className="min-h-screen bg-[#F4EFE6]">
             {/* Header */}
-            <div className="border-b border-slate-200 bg-white">
+            <div className="border-b border-[#14231B] bg-[#FBF8F1]">
                 <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
                     <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                         <div>
                             <div className="flex items-center gap-3">
-                                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 shadow-sm">
+                                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#B93515] shadow-sm">
                                     <Sparkles className="h-5 w-5 text-white" />
                                 </div>
 
                                 <div>
-                                    <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                                    <h1 className="text-2xl font-bold tracking-tight text-[#14231B] font-display sm:text-3xl">
                                         Smart Matches
                                     </h1>
 
-                                    <p className="mt-1 text-sm text-slate-500">
+                                    <p className="mt-1 text-sm text-[#55604F]">
                                         Potential matches between
                                         your lost report and
                                         found items.
@@ -832,25 +832,25 @@ export default function Matches() {
                 </div>
 
                 {/* Matching Engine */}
-                <div className="mt-6 overflow-hidden rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50 via-white to-blue-50">
+                <div className="mt-6 overflow-hidden rounded-2xl border border-[#14231B] bg-gradient-to-r from-indigo-50 via-white to-blue-50">
                     <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-start gap-4">
-                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-indigo-100">
-                                <Sparkles className="h-5 w-5 text-indigo-600" />
+                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FBF8F1] shadow-sm ring-1 ring-indigo-100">
+                                <Sparkles className="h-5 w-5 text-[#B93515]" />
                             </div>
 
                             <div>
                                 <div className="flex flex-wrap items-center gap-2">
-                                    <h2 className="font-bold text-slate-900">
+                                    <h2 className="font-bold text-[#14231B] font-display">
                                         Smart Matching Engine
                                     </h2>
 
-                                    <span className="rounded-full bg-indigo-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-indigo-700">
+                                    <span className="rounded-full bg-[#FBE9E3] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#B93515]">
                                         AI Ready
                                     </span>
                                 </div>
 
-                                <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">
+                                <p className="mt-1 max-w-2xl text-sm leading-6 text-[#55604F]">
                                     Matches are calculated using
                                     category, item details,
                                     location, date, description
@@ -862,7 +862,7 @@ export default function Matches() {
                         <button
                             onClick={loadMatches}
                             disabled={loading}
-                            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-indigo-200 hover:text-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[#14231B] bg-[#FBF8F1] px-4 py-2.5 text-sm font-semibold text-[#14231B] shadow-sm transition hover:border-[#14231B] hover:text-[#B93515] disabled:cursor-not-allowed disabled:opacity-60"
                         >
                             <RefreshCw
                                 className={`h-4 w-4 ${
@@ -877,11 +877,11 @@ export default function Matches() {
                 </div>
 
                 {/* Filters */}
-                <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                <div className="mt-6 rounded-xl border-2 border-[#14231B] bg-[#FBF8F1] shadow-[6px_6px_0_#14231B] p-4 shadow-sm">
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
                         {/* Search */}
                         <div className="relative flex-1">
-                            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9384]" />
 
                             <input
                                 type="text"
@@ -892,14 +892,14 @@ export default function Matches() {
                                     )
                                 }
                                 placeholder="Search item, category or location..."
-                                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-50"
+                                className="w-full rounded-xl border border-[#14231B] bg-[#F4EFE6] py-3 pl-10 pr-4 text-sm text-[#14231B] outline-none transition placeholder:text-[#8A9384] focus:border-[#B93515] focus:bg-[#FBF8F1] focus:ring-4 focus:ring-[#B93515]/20"
                             />
                         </div>
 
                         <div className="flex flex-col gap-3 sm:flex-row">
                             {/* Confidence */}
                             <div className="relative">
-                                <Filter className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                <Filter className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9384]" />
 
                                 <select
                                     value={
@@ -910,7 +910,7 @@ export default function Matches() {
                                             e.target.value
                                         )
                                     }
-                                    className="w-full appearance-none rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-10 text-sm font-medium text-slate-700 outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-50 sm:w-48"
+                                    className="w-full appearance-none rounded-xl border border-[#14231B] bg-[#FBF8F1] py-3 pl-10 pr-10 text-sm font-medium text-[#14231B] outline-none transition focus:border-[#B93515] focus:ring-4 focus:ring-[#B93515]/20 sm:w-48"
                                 >
                                     <option value="all">
                                         All Confidence
@@ -926,7 +926,7 @@ export default function Matches() {
                                     </option>
                                 </select>
 
-                                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9384]" />
                             </div>
 
                             {/* Sort */}
@@ -938,7 +938,7 @@ export default function Matches() {
                                             e.target.value
                                         )
                                     }
-                                    className="w-full appearance-none rounded-xl border border-slate-200 bg-white py-3 pl-4 pr-10 text-sm font-medium text-slate-700 outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-50 sm:w-48"
+                                    className="w-full appearance-none rounded-xl border border-[#14231B] bg-[#FBF8F1] py-3 pl-4 pr-10 text-sm font-medium text-[#14231B] outline-none transition focus:border-[#B93515] focus:ring-4 focus:ring-[#B93515]/20 sm:w-48"
                                 >
                                     <option value="score">
                                         Highest Confidence
@@ -951,7 +951,7 @@ export default function Matches() {
                                     </option>
                                 </select>
 
-                                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9384]" />
                             </div>
                         </div>
                     </div>
@@ -960,24 +960,24 @@ export default function Matches() {
                 {/* Results Header */}
                 <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <h2 className="text-xl font-bold text-slate-900">
+                        <h2 className="text-xl font-bold text-[#14231B] font-display">
                             Matching Results
                         </h2>
 
-                        <p className="mt-1 text-sm text-slate-500">
+                        <p className="mt-1 text-sm text-[#55604F]">
                             Showing{" "}
-                            <span className="font-semibold text-slate-700">
+                            <span className="font-semibold text-[#14231B]">
                                 {filteredMatches.length}
                             </span>{" "}
                             of{" "}
-                            <span className="font-semibold text-slate-700">
+                            <span className="font-semibold text-[#14231B]">
                                 {matches.length}
                             </span>{" "}
                             matches
                         </p>
                     </div>
 
-                    <div className="flex items-center gap-2 text-sm text-slate-500">
+                    <div className="flex items-center gap-2 text-sm text-[#55604F]">
                         <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                         Ranked by confidence score
                     </div>
@@ -989,15 +989,15 @@ export default function Matches() {
                         {[1, 2].map((item) => (
                             <div
                                 key={item}
-                                className="animate-pulse rounded-2xl border border-slate-200 bg-white p-6"
+                                className="animate-pulse rounded-xl border-2 border-[#14231B] bg-[#FBF8F1] shadow-[6px_6px_0_#14231B] p-6"
                             >
                                 <div className="h-5 w-32 rounded bg-slate-200" />
 
                                 <div className="mt-5 h-3 w-full rounded bg-slate-200" />
 
                                 <div className="mt-6 grid gap-5 lg:grid-cols-2">
-                                    <div className="h-72 rounded-xl bg-slate-100" />
-                                    <div className="h-72 rounded-xl bg-slate-100" />
+                                    <div className="h-72 rounded-xl bg-[#F4EFE6]" />
+                                    <div className="h-72 rounded-xl bg-[#F4EFE6]" />
                                 </div>
                             </div>
                         ))}
@@ -1007,16 +1007,16 @@ export default function Matches() {
                 {/* Empty */}
                 {!loading &&
                     filteredMatches.length === 0 && (
-                        <div className="mt-5 rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-                            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50">
-                                <Target className="h-8 w-8 text-indigo-500" />
+                        <div className="mt-5 rounded-2xl border border-dashed border-[#14231B] bg-[#FBF8F1] px-6 py-16 text-center">
+                            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FBE9E3]">
+                                <Target className="h-8 w-8 text-[#B93515]" />
                             </div>
 
-                            <h3 className="mt-5 text-lg font-bold text-slate-900">
+                            <h3 className="mt-5 text-lg font-bold text-[#14231B] font-display">
                                 No matches found
                             </h3>
 
-                            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
+                            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#55604F]">
                                 We couldn't find a matching found
                                 item based on your current
                                 reports and filters.
@@ -1032,7 +1032,7 @@ export default function Matches() {
                                             "all"
                                         );
                                     }}
-                                    className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+                                    className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#B93515] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#9E2D11]"
                                 >
                                     Clear Filters
                                 </button>
@@ -1043,7 +1043,7 @@ export default function Matches() {
                                     "all" && (
                                     <Link
                                         to="/report-lost"
-                                        className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+                                        className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#B93515] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#9E2D11]"
                                     >
                                         Report Lost Item
                                         <ArrowRight className="h-4 w-4" />
@@ -1069,10 +1069,10 @@ export default function Matches() {
                                             key={
                                                 match.id
                                             }
-                                            className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md"
+                                            className="overflow-hidden rounded-xl border-2 border-[#14231B] bg-[#FBF8F1] shadow-[6px_6px_0_#14231B] shadow-sm transition hover:shadow-md"
                                         >
                                             {/* Match Header */}
-                                            <div className="border-b border-slate-100 p-5 sm:p-6">
+                                            <div className="border-b border-[#14231B]/15 p-5 sm:p-6">
                                                 <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                                                     <div className="flex flex-wrap items-center gap-2">
                                                         <span
@@ -1086,14 +1086,14 @@ export default function Matches() {
                                                             }
                                                         </span>
 
-                                                        <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3.5 py-2 text-sm font-semibold text-slate-700">
-                                                            <Sparkles className="h-4 w-4 text-indigo-500" />
+                                                        <span className="inline-flex items-center gap-2 rounded-full bg-[#F4EFE6] px-3.5 py-2 text-sm font-semibold text-[#14231B]">
+                                                            <Sparkles className="h-4 w-4 text-[#B93515]" />
                                                             Smart Match
                                                         </span>
                                                     </div>
 
                                                     <div className="lg:text-right">
-                                                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                                        <p className="text-xs font-semibold uppercase tracking-wider text-[#8A9384]">
                                                             Match
                                                             Confidence
                                                         </p>
@@ -1112,12 +1112,12 @@ export default function Matches() {
                                                 {/* Confidence Bar */}
                                                 <div className="mt-6">
                                                     <div className="mb-2 flex items-center justify-between text-sm">
-                                                        <span className="font-semibold text-slate-600">
+                                                        <span className="font-semibold text-[#55604F]">
                                                             Match
                                                             Strength
                                                         </span>
 
-                                                        <span className="font-semibold text-slate-500">
+                                                        <span className="font-semibold text-[#55604F]">
                                                             {
                                                                 match.score
                                                             }
@@ -1125,7 +1125,7 @@ export default function Matches() {
                                                         </span>
                                                     </div>
 
-                                                    <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
+                                                    <div className="h-2.5 overflow-hidden rounded-full bg-[#F4EFE6]">
                                                         <div
                                                             className={`h-full rounded-full transition-all duration-700 ${styles.progress}`}
                                                             style={{
@@ -1134,7 +1134,7 @@ export default function Matches() {
                                                         />
                                                     </div>
 
-                                                    <p className="mt-2 text-xs text-slate-400">
+                                                    <p className="mt-2 text-xs text-[#8A9384]">
                                                         {
                                                             match
                                                                 .confidence
@@ -1147,7 +1147,7 @@ export default function Matches() {
                                             {/* Items */}
                                             <div className="grid lg:grid-cols-2">
                                                 {/* Lost */}
-                                                <div className="border-b border-slate-200 p-5 sm:p-6 lg:border-b-0 lg:border-r">
+                                                <div className="border-b border-[#14231B] p-5 sm:p-6 lg:border-b-0 lg:border-r">
                                                     <div className="mb-4 flex items-center justify-between">
                                                         <div>
                                                             <p className="text-xs font-bold uppercase tracking-wider text-rose-500">
@@ -1155,7 +1155,7 @@ export default function Matches() {
                                                                 Report
                                                             </p>
 
-                                                            <h3 className="mt-1 text-lg font-bold text-slate-900">
+                                                            <h3 className="mt-1 text-lg font-bold text-[#14231B] font-display">
                                                                 Your Lost
                                                                 Item
                                                             </h3>
@@ -1202,7 +1202,7 @@ export default function Matches() {
 
                                                     <Link
                                                         to={`/item/lost/${match.lostItem.id}`}
-                                                        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-indigo-200 hover:text-indigo-700"
+                                                        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#14231B] bg-[#FBF8F1] px-4 py-3 text-sm font-semibold text-[#14231B] transition hover:border-[#14231B] hover:text-[#B93515]"
                                                     >
                                                         <Eye className="h-4 w-4" />
                                                         View Lost
@@ -1214,20 +1214,20 @@ export default function Matches() {
                                                 <div className="p-5 sm:p-6">
                                                     <div className="mb-4 flex items-center justify-between">
                                                         <div>
-                                                            <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
+                                                            <p className="text-xs font-bold uppercase tracking-wider text-[#B93515]">
                                                                 Found
                                                                 Report
                                                             </p>
 
-                                                            <h3 className="mt-1 text-lg font-bold text-slate-900">
+                                                            <h3 className="mt-1 text-lg font-bold text-[#14231B] font-display">
                                                                 Potentially
                                                                 Found
                                                                 Item
                                                             </h3>
                                                         </div>
 
-                                                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50">
-                                                            <ShieldCheck className="h-5 w-5 text-blue-600" />
+                                                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FBE9E3]">
+                                                            <ShieldCheck className="h-5 w-5 text-[#B93515]" />
                                                         </div>
                                                     </div>
 
@@ -1271,7 +1271,7 @@ export default function Matches() {
                                                     <div className="mt-5 grid gap-2 sm:grid-cols-2">
                                                         <Link
                                                             to={`/item/found/${match.foundItem.id}`}
-                                                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-blue-200 hover:text-blue-700"
+                                                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#14231B] bg-[#FBF8F1] px-4 py-3 text-sm font-semibold text-[#14231B] transition hover:border-[#14231B] hover:text-[#B93515]"
                                                         >
                                                             <Eye className="h-4 w-4" />
                                                             View Details
@@ -1279,7 +1279,7 @@ export default function Matches() {
 
                                                         <button
                                                             onClick={() => openClaimModal(match)}
-                                                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+                                                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#B93515] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#9E2D11]"
                                                         >
                                                             <UserCheck className="h-4 w-4" />
                                                             Claim Item
@@ -1289,22 +1289,22 @@ export default function Matches() {
                                             </div>
 
                                             {/* Score Breakdown */}
-                                            <div className="border-t border-slate-200 bg-slate-50/70 p-5 sm:p-6">
+                                            <div className="border-t border-[#14231B] bg-[#F4EFE6] p-5 sm:p-6">
                                                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                                                     <div>
-                                                        <h4 className="font-bold text-slate-900">
+                                                        <h4 className="font-bold text-[#14231B] font-display">
                                                             Match Analysis
                                                         </h4>
 
-                                                        <p className="mt-1 text-xs text-slate-500">
+                                                        <p className="mt-1 text-xs text-[#55604F]">
                                                             Factors used
                                                             to calculate
                                                             confidence
                                                         </p>
                                                     </div>
 
-                                                    <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 ring-1 ring-slate-200">
-                                                        <BarChart3 className="h-3.5 w-3.5 text-indigo-500" />
+                                                    <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#FBF8F1] px-3 py-1.5 text-xs font-semibold text-[#55604F] ring-1 ring-slate-200">
+                                                        <BarChart3 className="h-3.5 w-3.5 text-[#B93515]" />
                                                         {match.score}
                                                         /100
                                                     </span>
@@ -1357,15 +1357,15 @@ export default function Matches() {
                                                                 key={
                                                                     label
                                                                 }
-                                                                className="rounded-xl border border-slate-200 bg-white p-3"
+                                                                className="rounded-xl border border-[#14231B] bg-[#FBF8F1] p-3"
                                                             >
-                                                                <p className="text-[11px] font-medium text-slate-400">
+                                                                <p className="text-[11px] font-medium text-[#8A9384]">
                                                                     {
                                                                         label
                                                                     }
                                                                 </p>
 
-                                                                <p className="mt-1 text-sm font-bold text-slate-800">
+                                                                <p className="mt-1 text-sm font-bold text-[#14231B]">
                                                                     +
                                                                     {
                                                                         value
@@ -1387,20 +1387,20 @@ export default function Matches() {
             {/* Claim Modal */}
             {selectedMatch && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm">
-                    <div className="w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl">
-                        <div className="flex items-start justify-between border-b border-slate-200 p-5">
+                    <div className="w-full max-w-lg overflow-hidden rounded-2xl bg-[#FBF8F1] shadow-2xl">
+                        <div className="flex items-start justify-between border-b border-[#14231B] p-5">
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50">
-                                        <UserCheck className="h-5 w-5 text-indigo-600" />
+                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FBE9E3]">
+                                        <UserCheck className="h-5 w-5 text-[#B93515]" />
                                     </div>
 
                                     <div>
-                                        <h2 className="font-bold text-slate-900">
+                                        <h2 className="font-bold text-[#14231B] font-display">
                                             Claim This Item
                                         </h2>
 
-                                        <p className="text-xs text-slate-500">
+                                        <p className="text-xs text-[#55604F]">
                                             Ownership verification
                                             required
                                         </p>
@@ -1410,7 +1410,7 @@ export default function Matches() {
 
                             <button
                                 onClick={closeClaimModal}
-                                className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                                className="rounded-lg p-2 text-[#8A9384] transition hover:bg-[#F4EFE6] hover:text-[#14231B]"
                             >
                                 <X className="h-5 w-5" />
                             </button>
@@ -1418,12 +1418,12 @@ export default function Matches() {
 
                         <div className="max-h-[85vh] overflow-y-auto p-5">
                             {/* Match confidence header */}
-                            <div className="rounded-xl border border-indigo-100 bg-indigo-50/60 p-4">
+                            <div className="rounded-xl border border-[#14231B] bg-[#FBE9E3] p-4">
                                 <div className="flex items-start gap-3">
-                                    <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-indigo-600" />
+                                    <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#B93515]" />
                                     <div>
-                                        <p className="text-sm font-bold text-indigo-900">Match Confidence: {selectedMatch.score}%</p>
-                                        <p className="mt-1 text-xs leading-5 text-indigo-700">
+                                        <p className="text-sm font-bold text-[#14231B]">Match Confidence: {selectedMatch.score}%</p>
+                                        <p className="mt-1 text-xs leading-5 text-[#B93515]">
                                             Answer every question below, then click <strong>Check</strong> for an instant Groq AI ownership verdict.
                                         </p>
                                     </div>
@@ -1433,12 +1433,12 @@ export default function Matches() {
                             {/* Loading questions skeleton */}
                             {aiStatus === "loading-questions" && (
                                 <div className="mt-5 space-y-3">
-                                    <div className="flex items-center gap-2 text-sm font-medium text-violet-700">
-                                        <RefreshCw className="h-4 w-4 animate-spin text-violet-500" />
+                                    <div className="flex items-center gap-2 text-sm font-medium text-[#B93515]">
+                                        <RefreshCw className="h-4 w-4 animate-spin text-[#B93515]" />
                                         Groq AI is generating ownership questions...
                                     </div>
                                     {[1,2,3].map(n => (
-                                        <div key={n} className="h-10 animate-pulse rounded-xl bg-slate-100" />
+                                        <div key={n} className="h-10 animate-pulse rounded-xl bg-[#F4EFE6]" />
                                     ))}
                                 </div>
                             )}
@@ -1447,15 +1447,15 @@ export default function Matches() {
                             {(aiStatus === "ready" || aiStatus === "checking" || aiStatus === "done") && aiQuestions.length > 0 && (
                                 <div className="mt-5 space-y-5">
                                     <div className="flex items-center gap-2">
-                                        <Sparkles className="h-4 w-4 text-violet-600" />
-                                        <p className="text-sm font-bold text-slate-800">Ownership Verification Questions</p>
-                                        <span className="ml-auto rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-xs font-semibold text-violet-700">Groq AI</span>
+                                        <Sparkles className="h-4 w-4 text-[#B93515]" />
+                                        <p className="text-sm font-bold text-[#14231B]">Ownership Verification Questions</p>
+                                        <span className="ml-auto rounded-full border border-[#B93515]/40 bg-[#FBE9E3] px-2 py-0.5 text-xs font-semibold text-[#B93515]">Groq AI</span>
                                     </div>
 
                                     {aiQuestions.map((question, idx) => (
-                                        <div key={idx} className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
-                                            <label className="flex items-start gap-2 text-sm font-semibold text-slate-800">
-                                                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-[10px] font-bold text-white">{idx + 1}</span>
+                                        <div key={idx} className="rounded-xl border border-[#14231B] bg-[#F4EFE6] p-4">
+                                            <label className="flex items-start gap-2 text-sm font-semibold text-[#14231B]">
+                                                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#B93515] text-[10px] font-bold text-white">{idx + 1}</span>
                                                 {question}
                                             </label>
                                             <textarea
@@ -1464,7 +1464,7 @@ export default function Matches() {
                                                 rows={2}
                                                 placeholder="Your answer..."
                                                 disabled={aiStatus === "checking"}
-                                                className="mt-3 w-full resize-none rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-50 disabled:opacity-60"
+                                                className="mt-3 w-full resize-none rounded-lg border border-[#14231B] bg-[#FBF8F1] px-3 py-2.5 text-sm text-[#14231B] outline-none transition placeholder:text-[#8A9384] focus:border-[#B93515] focus:ring-4 focus:ring-[#B93515]/20 disabled:opacity-60"
                                             />
                                         </div>
                                     ))}
@@ -1474,7 +1474,7 @@ export default function Matches() {
                                         type="button"
                                         onClick={runCheck}
                                         disabled={aiStatus === "checking" || !aiAnswers.some(a => a.trim())}
-                                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
+                                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#14231B] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#23382D] disabled:cursor-not-allowed disabled:opacity-50"
                                     >
                                         {aiStatus === "checking" ? (
                                             <><RefreshCw className="h-4 w-4 animate-spin" /> Checking...</>
@@ -1497,11 +1497,11 @@ export default function Matches() {
                                                         : aiResult.verdict === "Likely Mismatch" ? "text-rose-600"
                                                         : "text-amber-600"
                                                     }`} />
-                                                    <p className="text-sm font-bold text-slate-900">Groq AI Verdict</p>
+                                                    <p className="text-sm font-bold text-[#14231B] font-display">Groq AI Verdict</p>
                                                 </div>
                                                 <div className="flex items-center gap-2">
                                                     {aiResult.score != null && (
-                                                        <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-bold text-slate-700 shadow-sm">
+                                                        <span className="rounded-full border border-[#14231B] bg-[#FBF8F1] px-2.5 py-0.5 text-xs font-bold text-[#14231B] shadow-sm">
                                                             {aiResult.score}% match
                                                         </span>
                                                     )}
@@ -1512,13 +1512,13 @@ export default function Matches() {
                                                     }`}>{aiResult.verdict}</span>
                                                 </div>
                                             </div>
-                                            {aiResult.reasoning && <p className="mt-2 text-xs leading-5 text-slate-700">{aiResult.reasoning}</p>}
+                                            {aiResult.reasoning && <p className="mt-2 text-xs leading-5 text-[#14231B]">{aiResult.reasoning}</p>}
                                             {aiResult.matchingPoints?.length > 0 && (
                                                 <div className="mt-3">
                                                     <p className="text-xs font-bold uppercase tracking-wide text-emerald-700">Matching Evidence</p>
                                                     <ul className="mt-1 space-y-1">
                                                         {aiResult.matchingPoints.map((pt,i) => (
-                                                            <li key={i} className="flex items-start gap-1.5 text-xs text-slate-700"><span className="text-emerald-500">✓</span>{pt}</li>
+                                                            <li key={i} className="flex items-start gap-1.5 text-xs text-[#14231B]"><span className="text-emerald-500">✓</span>{pt}</li>
                                                         ))}
                                                     </ul>
                                                 </div>
@@ -1528,7 +1528,7 @@ export default function Matches() {
                                                     <p className="text-xs font-bold uppercase tracking-wide text-rose-700">Missing / Conflicting</p>
                                                     <ul className="mt-1 space-y-1">
                                                         {aiResult.conflictingPoints.map((pt,i) => (
-                                                            <li key={i} className="flex items-start gap-1.5 text-xs text-slate-700"><span className="text-rose-500">✗</span>{pt}</li>
+                                                            <li key={i} className="flex items-start gap-1.5 text-xs text-[#14231B]"><span className="text-rose-500">✗</span>{pt}</li>
                                                         ))}
                                                     </ul>
                                                 </div>
@@ -1540,13 +1540,13 @@ export default function Matches() {
 
                             {/* Action buttons */}
                             <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-                                <button onClick={closeClaimModal} className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                                <button onClick={closeClaimModal} className="rounded-xl border border-[#14231B] px-5 py-3 text-sm font-semibold text-[#14231B] transition hover:bg-[#F4EFE6]">
                                     Cancel
                                 </button>
                                 <button
                                     onClick={submitClaim}
                                     disabled={claimLoading || aiStatus === "loading-questions" || aiStatus === "checking"}
-                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#B93515] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#9E2D11] disabled:cursor-not-allowed disabled:opacity-60"
                                 >
                                     {claimLoading ? (<><RefreshCw className="h-4 w-4 animate-spin" />Submitting...</>) : (<><ShieldCheck className="h-4 w-4" />Submit Claim</>)}
                                 </button>
